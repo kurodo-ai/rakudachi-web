@@ -1,0 +1,8 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      { "appID": "XDWC32T27F.dev.camelrock.timepool", "paths": ["/j/*", "/join*"] }
+    ]
+  }
+}

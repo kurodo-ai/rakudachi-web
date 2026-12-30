@@ -1,0 +1,48 @@
+* { box-sizing: border-box }
+:root {
+  font-family: ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  color: #492f20;
+  background: #f8e5bf;
+  --lip: #dfb980;
+  --cream: #fffae9;
+}
+body { margin: auto; padding: 24px 18px; min-height: 100svh; display: grid; align-content: center; justify-items: center }
+main { width: min(100%, 410px); text-align: center; min-width: 0 }
+.icon {
+  display: block; margin: 0 auto 14px; width: 132px; height: 132px;
+  border-radius: 30px; box-shadow: 0 5px var(--lip);
+}
+.brand { font-size: 36px; font-weight: 950; letter-spacing: -.03em }
+h1 { font-size: clamp(20px, 6vw, 26px); line-height: 1.4; margin: 14px 0; font-weight: 900 }
+p { line-height: 1.8; margin: 10px 0 }
+.card, article {
+  border-radius: 26px; background: var(--cream);
+  box-shadow: 0 5px var(--lip); padding: 20px; margin: 18px 0 24px;
+}
+strong { display: block; font-size: clamp(26px, 9vw, 42px); letter-spacing: .075em; overflow-wrap: anywhere; user-select: all }
+a { color: inherit; text-underline-offset: 4px }
+.btn {
+  display: block; border: none; width: 100%; border-radius: 20px; cursor: pointer;
+  font: inherit; font-weight: 850; text-decoration: none; padding: 15px 12px;
+  font-size: 18px;
+}
+.btn.primary { background: #25c4f3; box-shadow: 0 4px #0087c2; color: #073c53 }
+.btn.secondary {
+  margin: 12px auto 4px; padding: 12px; font-size: 15px; border-radius: 18px;
+  background: #f8e5bf; box-shadow: 0 3px var(--lip); color: inherit;
+}
+.btn:active { transform: translateY(3px); box-shadow: none }
+@media (prefers-reduced-motion: no-preference) { .btn { transition: transform .1s, box-shadow .1s } }
+.guide { margin-top: 26px; text-align: left; padding: 16px 20px; font-size: 15px; font-weight: 650 }
+ol { list-style: none; padding: 0; margin: 0 }
+li { margin-top: 10px; font-size: 14px }
+li::before { content: counter(list-item); display: inline-grid; place-items: center; background: #f8e5bf; border-radius: 50%; width: 24px; height: 24px; margin-right: 9px }
+footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; font-size: 13px; font-weight: 650 }
+footer a { padding: 12px 0 }
+article { max-width: 680px; padding: clamp(18px, 5vw, 44px) }
+article h1 { font-size: clamp(19px, 5.5vw, 28px) }
+article ul { padding-left: 20px; margin: 8px 0 14px; line-height: 1.8 }
+article ul li { margin-top: 6px }
+article li::before { content: none }
+h2 { font-size: 18px; margin: 26px 0 0 }
+[hidden] { display: none }

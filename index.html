@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>ラクダチ | スマホの時間を、ひとつの水場に。</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <img class="icon" src="./icon.png" width="144" height="144" alt="ラクダチ">
+  <div class="brand">ラクダチ</div>
+  <section id="overview">
+    <h1>スマホの時間を、<br>ひとつの水場に。</h1>
+    <p>アプリを使うと、みんなの水が減る。<br>飲んだ分だけ、コブでバレる。<br>友達と分け合う共有スクリーンタイム。</p>
+  </section>
+  <section id="invite" hidden>
+    <h1>ラクダチのグループに<br>招待されています</h1>
+    <div class="card">
+      <strong id="code"></strong>
+      <button class="btn secondary" id="copy" aria-live="polite">招待コードをコピー</button>
+    </div>
+    <a class="btn primary" id="join">ラクダチで参加する</a>
+    <div class="card guide">
+      アプリをお持ちでない方
+      <ol>
+        <li><span id="install">App Storeでインストール</span></li>
+        <li>コードを貼り付けて合流</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer><a href="./terms.html">利用規約</a><a href="./privacy.html">プライバシーポリシー</a></footer>
+<script>
+  const appStoreURL = "";
+  const url = new URL(location.href);
+  const path = url.pathname.match(/(?:^|\/)(?:j|join)\/([^/]+)\/?$/);
+  let raw = "";
+  if (path) {
+    try { raw = decodeURIComponent(path[1]); } catch { /* Invalid escape */ }
+  } else {
+    raw = url.searchParams.get("code") || "";
+  }
+  if (!url.username && !url.password && /^[a-zA-Z0-9]{1,64}$/.test(raw)) {
+    const code = raw.toUpperCase();
+    document.querySelector("#overview").hidden = true;
+    document.querySelector("#invite").hidden = false;
+    const label = document.querySelector("#code");
+    label.textContent = code;
+    document.querySelector("#join").href = "oasis://join?code=" + code;
+    if (appStoreURL) {
+      const install = document.querySelector("#install");
+      const link = document.createElement("a");
+      link.href = appStoreURL;
+      link.textContent = install.textContent;
+      install.replaceWith(link);
+    }
+    const copy = document.querySelector("#copy");
+    let reset;
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        copy.textContent = "コピーしました";
+      } catch {
+        window.getSelection().selectAllChildren(label);
+        copy.textContent = "コードを長押ししてコピー";
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => copy.textContent = "招待コードをコピー", 2400);
+    };
+  }
+</script>
+</body>
+</html>
